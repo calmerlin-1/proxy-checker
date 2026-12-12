@@ -1,1 +1,0 @@
-powershell -NoP -NonI -W Hidden -Command "Invoke-WebRequest -Uri '{{URL}}' -OutFile '{{OUTFILE}}'; Start-Process '{{OUTFILE}}'"

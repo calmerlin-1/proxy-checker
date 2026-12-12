@@ -1,1 +1,0 @@
-curl -fsSL {{CURL_OPTS}} "{{URL}}" -o "{{OUTFILE}}" && chmod +x "{{OUTFILE}}"

@@ -1,9 +1,0 @@
-scan start: 2026-10-07T13:06:27Z
-targets: 1
-
-[nonexistent.invalid.domain:443]
-  resolve failed resolver: name exists but has no A or AAAA record (EAI 7)
-
-Run summary
-targets 1
-run total 547.491 ms

