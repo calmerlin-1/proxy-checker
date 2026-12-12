@@ -1,0 +1,22 @@
+scan start: 2026-10-07T12:58:04Z
+targets: 1
+
+[8.8.8.8:443]
+  IPv4 8.8.8.8
+  resolve time 0.303 ms
+  local 10.29.254.44:32874
+  remote 8.8.8.8:443
+  connect time 5307.077 ms
+  MSS 1388
+  SO_RCVBUF 4194304
+  SO_SNDBUF 524288
+  TCP_NODELAY 0
+  TCP_KEEPIDLE 7200
+  family 2
+  type 1
+  proto 6
+  tls handshake failed _ssl.c:1064: The handshake operation timed out
+
+Run summary
+targets 1
+run total 20125.423 ms

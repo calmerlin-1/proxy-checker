@@ -1,0 +1,805 @@
+{
+  "version": 1,
+  "payloads": [
+    {
+      "slug": "revshell/bash",
+      "name": "Bash Reverse Shell",
+      "category": "revshell",
+      "description": "Interactive reverse shell using bash's /dev/tcp redirection. No external binaries required.",
+      "template": "revshell/bash.txt",
+      "language": "bash",
+      "extension": "sh",
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "danger": "high",
+      "notes": "Start a listener first, e.g. nc -lvnp 4444",
+      "options": [
+        {
+          "name": "LHOST",
+          "description": "Listener host/IP",
+          "default": "127.0.0.1",
+          "kind": "host"
+        },
+        {
+          "name": "LPORT",
+          "description": "Listener port",
+          "default": "4444",
+          "kind": "port"
+        }
+      ],
+      "requires": [
+        "bash"
+      ],
+      "transport": "tcp",
+      "reliability": 4,
+      "stealth": 2,
+      "interactive": true
+    },
+    {
+      "slug": "revshell/python",
+      "name": "Python Reverse Shell",
+      "category": "revshell",
+      "description": "PTY-backed reverse shell using only the Python standard library.",
+      "template": "revshell/python.txt",
+      "language": "python",
+      "extension": "py",
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "danger": "high",
+      "notes": "Start a listener first: nc -lvnp 4444",
+      "options": [
+        {
+          "name": "LHOST",
+          "description": "Listener host/IP",
+          "default": "127.0.0.1",
+          "kind": "host"
+        },
+        {
+          "name": "LPORT",
+          "description": "Listener port",
+          "default": "4444",
+          "kind": "port"
+        }
+      ],
+      "requires": [
+        "python3"
+      ],
+      "transport": "tcp",
+      "reliability": 5,
+      "stealth": 2,
+      "interactive": true
+    },
+    {
+      "slug": "revshell/php",
+      "name": "PHP Reverse Shell",
+      "category": "revshell",
+      "description": "One-line PHP reverse shell using fsockopen and /bin/sh.",
+      "template": "revshell/php.txt",
+      "language": "php",
+      "extension": "php",
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "danger": "high",
+      "notes": "Start a listener first: nc -lvnp 4444",
+      "options": [
+        {
+          "name": "LHOST",
+          "description": "Listener host/IP",
+          "default": "127.0.0.1",
+          "kind": "host"
+        },
+        {
+          "name": "LPORT",
+          "description": "Listener port",
+          "default": "4444",
+          "kind": "port"
+        }
+      ],
+      "requires": [
+        "php"
+      ],
+      "transport": "tcp",
+      "reliability": 4,
+      "stealth": 2,
+      "interactive": true
+    },
+    {
+      "slug": "revshell/powershell",
+      "name": "PowerShell Reverse Shell",
+      "category": "revshell",
+      "description": "Hidden-window PowerShell TCP reverse shell with command execution.",
+      "template": "revshell/powershell.txt",
+      "language": "powershell",
+      "extension": "ps1",
+      "platforms": [
+        "windows"
+      ],
+      "danger": "high",
+      "notes": "Start a listener first: nc -lvnp 4444",
+      "options": [
+        {
+          "name": "LHOST",
+          "description": "Listener host/IP",
+          "default": "127.0.0.1",
+          "kind": "host"
+        },
+        {
+          "name": "LPORT",
+          "description": "Listener port",
+          "default": "4444",
+          "kind": "port"
+        }
+      ],
+      "requires": [
+        "powershell"
+      ],
+      "transport": "tcp",
+      "reliability": 4,
+      "stealth": 2,
+      "interactive": true
+    },
+    {
+      "slug": "revshell/c",
+      "name": "C Reverse Shell",
+      "category": "revshell",
+      "description": "Minimal POSIX C reverse shell source. Compile on the target or cross-compile.",
+      "template": "revshell/c.txt",
+      "language": "c",
+      "extension": "c",
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "danger": "high",
+      "notes": "Build with: gcc payload.c -o payload",
+      "options": [
+        {
+          "name": "LHOST",
+          "description": "Listener host/IP",
+          "default": "127.0.0.1",
+          "kind": "host"
+        },
+        {
+          "name": "LPORT",
+          "description": "Listener port",
+          "default": "4444",
+          "kind": "port"
+        }
+      ],
+      "requires": [
+        "gcc"
+      ],
+      "transport": "tcp",
+      "reliability": 4,
+      "stealth": 3,
+      "interactive": true
+    },
+    {
+      "slug": "bindshell/bash",
+      "name": "Bash Bind Shell",
+      "category": "bindshell",
+      "description": "Netcat bind shell. Requires a netcat build that supports -e (traditional/GNU netcat).",
+      "template": "bindshell/bash.txt",
+      "language": "bash",
+      "extension": "sh",
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "danger": "high",
+      "notes": "Connect with: nc TARGET 4444",
+      "options": [
+        {
+          "name": "LPORT",
+          "description": "Port to listen on",
+          "default": "4444",
+          "kind": "port"
+        }
+      ],
+      "requires": [
+        "bash",
+        "nc"
+      ],
+      "transport": "tcp",
+      "reliability": 3,
+      "stealth": 2,
+      "interactive": true
+    },
+    {
+      "slug": "bindshell/python",
+      "name": "Python Bind Shell",
+      "category": "bindshell",
+      "description": "PTY-backed bind shell using only the Python standard library.",
+      "template": "bindshell/python.txt",
+      "language": "python",
+      "extension": "py",
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "danger": "high",
+      "notes": "Connect with: nc TARGET 4444",
+      "options": [
+        {
+          "name": "LPORT",
+          "description": "Port to listen on",
+          "default": "4444",
+          "kind": "port"
+        }
+      ],
+      "requires": [
+        "python3"
+      ],
+      "transport": "tcp",
+      "reliability": 4,
+      "stealth": 2,
+      "interactive": true
+    },
+    {
+      "slug": "bindshell/php",
+      "name": "PHP Bind Shell",
+      "category": "bindshell",
+      "description": "PHP stream-socket bind shell with shell_exec command handling.",
+      "template": "bindshell/php.txt",
+      "language": "php",
+      "extension": "php",
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "danger": "high",
+      "notes": "Connect with: nc TARGET 4444",
+      "options": [
+        {
+          "name": "LPORT",
+          "description": "Port to listen on",
+          "default": "4444",
+          "kind": "port"
+        }
+      ],
+      "requires": [
+        "php"
+      ],
+      "transport": "tcp",
+      "reliability": 3,
+      "stealth": 2,
+      "interactive": true
+    },
+    {
+      "slug": "bindshell/powershell",
+      "name": "PowerShell Bind Shell",
+      "category": "bindshell",
+      "description": "PowerShell TcpListener bind shell with command execution.",
+      "template": "bindshell/powershell.txt",
+      "language": "powershell",
+      "extension": "ps1",
+      "platforms": [
+        "windows"
+      ],
+      "danger": "high",
+      "notes": "Connect with: nc TARGET 4444",
+      "options": [
+        {
+          "name": "LPORT",
+          "description": "Port to listen on",
+          "default": "4444",
+          "kind": "port"
+        }
+      ],
+      "requires": [
+        "powershell"
+      ],
+      "transport": "tcp",
+      "reliability": 3,
+      "stealth": 2,
+      "interactive": true
+    },
+    {
+      "slug": "bindshell/c",
+      "name": "C Bind Shell",
+      "category": "bindshell",
+      "description": "Minimal POSIX C bind shell source.",
+      "template": "bindshell/c.txt",
+      "language": "c",
+      "extension": "c",
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "danger": "high",
+      "notes": "Build with: gcc payload.c -o payload",
+      "options": [
+        {
+          "name": "LPORT",
+          "description": "Port to listen on",
+          "default": "4444",
+          "kind": "port"
+        }
+      ],
+      "requires": [
+        "gcc"
+      ],
+      "transport": "tcp",
+      "reliability": 4,
+      "stealth": 3,
+      "interactive": true
+    },
+    {
+      "slug": "exec/bash",
+      "name": "Bash Command Runner",
+      "category": "exec",
+      "description": "Runs a single shell command. Useful for staging a follow-up action.",
+      "template": "exec/bash.txt",
+      "language": "bash",
+      "extension": "sh",
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "danger": "high",
+      "notes": "",
+      "options": [
+        {
+          "name": "CMD",
+          "description": "Command to execute",
+          "default": "id",
+          "kind": "text"
+        }
+      ],
+      "requires": [
+        "bash"
+      ],
+      "transport": "local",
+      "reliability": 5,
+      "stealth": 3,
+      "interactive": false
+    },
+    {
+      "slug": "exec/python",
+      "name": "Python Command Runner",
+      "category": "exec",
+      "description": "Runs a shell command through os.system from Python.",
+      "template": "exec/python.txt",
+      "language": "python",
+      "extension": "py",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "danger": "high",
+      "notes": "",
+      "options": [
+        {
+          "name": "CMD",
+          "description": "Command to execute",
+          "default": "id",
+          "kind": "text"
+        }
+      ],
+      "requires": [
+        "python3"
+      ],
+      "transport": "local",
+      "reliability": 5,
+      "stealth": 3,
+      "interactive": false
+    },
+    {
+      "slug": "download/curl",
+      "name": "curl Downloader",
+      "category": "download",
+      "description": "Downloads a file with curl and marks it executable.",
+      "template": "download/curl.txt",
+      "language": "bash",
+      "extension": "sh",
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "danger": "medium",
+      "notes": "Secure default: HTTPS only. Clear CURL_OPTS for a local HTTP lab.",
+      "options": [
+        {
+          "name": "URL",
+          "description": "File URL",
+          "default": "https://127.0.0.1:8443/payload.bin",
+          "kind": "url"
+        },
+        {
+          "name": "OUTFILE",
+          "description": "Destination path",
+          "default": "/tmp/payload.bin",
+          "kind": "path"
+        },
+        {
+          "name": "CURL_OPTS",
+          "description": "curl protocol options (secure default; clear for HTTP lab)",
+          "default": "--proto '=https'",
+          "kind": "text",
+          "required": false
+        }
+      ],
+      "requires": [
+        "curl"
+      ],
+      "transport": "https",
+      "reliability": 5,
+      "stealth": 4,
+      "interactive": false
+    },
+    {
+      "slug": "download/wget",
+      "name": "wget Downloader",
+      "category": "download",
+      "description": "Downloads a file with wget and marks it executable.",
+      "template": "download/wget.txt",
+      "language": "bash",
+      "extension": "sh",
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "danger": "medium",
+      "notes": "Secure default: HTTPS only. Clear WGET_OPTS for a local HTTP lab.",
+      "options": [
+        {
+          "name": "URL",
+          "description": "File URL",
+          "default": "https://127.0.0.1:8443/payload.bin",
+          "kind": "url"
+        },
+        {
+          "name": "OUTFILE",
+          "description": "Destination path",
+          "default": "/tmp/payload.bin",
+          "kind": "path"
+        },
+        {
+          "name": "WGET_OPTS",
+          "description": "wget protocol options (secure default; clear for HTTP lab)",
+          "default": "--https-only",
+          "kind": "text",
+          "required": false
+        }
+      ],
+      "requires": [
+        "wget"
+      ],
+      "transport": "https",
+      "reliability": 5,
+      "stealth": 4,
+      "interactive": false
+    },
+    {
+      "slug": "download/powershell",
+      "name": "PowerShell Downloader",
+      "category": "download",
+      "description": "Downloads a file with Invoke-WebRequest and starts it.",
+      "template": "download/powershell.txt",
+      "language": "powershell",
+      "extension": "ps1",
+      "platforms": [
+        "windows"
+      ],
+      "danger": "medium",
+      "notes": "Serve a file locally with: python3 -m http.server 8000",
+      "options": [
+        {
+          "name": "URL",
+          "description": "File URL",
+          "default": "https://127.0.0.1:8443/payload.exe",
+          "kind": "url"
+        },
+        {
+          "name": "OUTFILE",
+          "description": "Destination path",
+          "default": "C:/Users/Public/payload.exe",
+          "kind": "path"
+        }
+      ],
+      "requires": [
+        "powershell"
+      ],
+      "transport": "https",
+      "reliability": 4,
+      "stealth": 3,
+      "interactive": false
+    },
+    {
+      "slug": "download/certutil",
+      "name": "certutil Downloader",
+      "category": "download",
+      "description": "LOLBin download using certutil's URL cache feature.",
+      "template": "download/certutil.txt",
+      "language": "bash",
+      "extension": "bat",
+      "platforms": [
+        "windows"
+      ],
+      "danger": "medium",
+      "notes": "Run from a Windows command prompt.",
+      "options": [
+        {
+          "name": "URL",
+          "description": "File URL",
+          "default": "https://127.0.0.1:8443/payload.exe",
+          "kind": "url"
+        },
+        {
+          "name": "OUTFILE",
+          "description": "Destination path",
+          "default": "C:\\Users\\Public\\payload.exe",
+          "kind": "path"
+        }
+      ],
+      "requires": [
+        "certutil"
+      ],
+      "transport": "https",
+      "reliability": 4,
+      "stealth": 3,
+      "interactive": false
+    },
+    {
+      "slug": "persistence/cron",
+      "name": "cron Persistence",
+      "category": "persistence",
+      "description": "Adds a crontab entry that re-runs a command on a schedule.",
+      "template": "persistence/cron.txt",
+      "language": "bash",
+      "extension": "sh",
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "danger": "high",
+      "notes": "Runs as the current user. Verify with: crontab -l",
+      "options": [
+        {
+          "name": "SCHEDULE",
+          "description": "Cron schedule expression",
+          "default": "*/5 * * * *",
+          "kind": "text"
+        },
+        {
+          "name": "CMD",
+          "description": "Command to run",
+          "default": "/tmp/payload.sh",
+          "kind": "text"
+        }
+      ],
+      "requires": [
+        "crontab"
+      ],
+      "transport": "local",
+      "reliability": 4,
+      "stealth": 3,
+      "interactive": false
+    },
+    {
+      "slug": "persistence/systemd",
+      "name": "systemd Service",
+      "category": "persistence",
+      "description": "Generates a systemd unit that restarts a command automatically.",
+      "template": "persistence/systemd.txt",
+      "language": "text",
+      "extension": "service",
+      "platforms": [
+        "linux"
+      ],
+      "danger": "high",
+      "notes": "Install with the command shown after generation.",
+      "options": [
+        {
+          "name": "UNIT_NAME",
+          "description": "Unit name (no .service)",
+          "default": "heaphasteus",
+          "kind": "text"
+        },
+        {
+          "name": "UNIT_DESC",
+          "description": "Unit description",
+          "default": "System update helper",
+          "kind": "text"
+        },
+        {
+          "name": "CMD",
+          "description": "ExecStart command",
+          "default": "/usr/local/bin/payload",
+          "kind": "text"
+        }
+      ],
+      "requires": [
+        "systemd"
+      ],
+      "transport": "local",
+      "reliability": 4,
+      "stealth": 3,
+      "interactive": false
+    },
+    {
+      "slug": "persistence/registry",
+      "name": "Registry Run Key",
+      "category": "persistence",
+      "description": "Adds an HKCU Run key so a command starts at user logon.",
+      "template": "persistence/registry.txt",
+      "language": "bash",
+      "extension": "bat",
+      "platforms": [
+        "windows"
+      ],
+      "danger": "high",
+      "notes": "Run from a Windows command prompt as the target user.",
+      "options": [
+        {
+          "name": "NAME",
+          "description": "Registry value name",
+          "default": "Updater",
+          "kind": "text"
+        },
+        {
+          "name": "CMD",
+          "description": "Command to launch",
+          "default": "C:\\Users\\Public\\payload.exe",
+          "kind": "text"
+        }
+      ],
+      "requires": [
+        "reg"
+      ],
+      "transport": "local",
+      "reliability": 4,
+      "stealth": 3,
+      "interactive": false
+    },
+    {
+      "slug": "revshell/python-tls",
+      "name": "Python TLS Reverse Shell",
+      "category": "revshell",
+      "description": "PTY-backed reverse shell over TLS using only the Python standard library.",
+      "template": "revshell/python-tls.txt",
+      "language": "python",
+      "extension": "py",
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "danger": "high",
+      "notes": "TLS is verified by default. For a self-signed lab listener, set VERIFY=false or provide CA_FILE. Listener: openssl s_server -quiet -accept 4444 -cert cert.pem -key key.pem",
+      "requires": [
+        "python3"
+      ],
+      "transport": "tls",
+      "reliability": 4,
+      "stealth": 3,
+      "interactive": true,
+      "options": [
+        {
+          "name": "LHOST",
+          "description": "Listener host/IP",
+          "default": "127.0.0.1",
+          "kind": "host",
+          "required": true
+        },
+        {
+          "name": "LPORT",
+          "description": "Listener port",
+          "default": "4444",
+          "kind": "port",
+          "required": true
+        },
+        {
+          "name": "VERIFY",
+          "description": "Verify the listener TLS certificate",
+          "default": "true",
+          "kind": "bool",
+          "required": true
+        },
+        {
+          "name": "CA_FILE",
+          "description": "CA bundle for the listener certificate (optional)",
+          "default": "",
+          "kind": "path",
+          "required": false
+        }
+      ]
+    },
+    {
+      "slug": "revshell/bash-tls",
+      "name": "Bash TLS Reverse Shell",
+      "category": "revshell",
+      "description": "Bash reverse shell tunnelled through openssl s_client.",
+      "template": "revshell/bash-tls.txt",
+      "language": "bash",
+      "extension": "sh",
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "danger": "high",
+      "notes": "Requires bash and openssl on the target. TLS verification is on by default; clear S_CLIENT_OPTS for a self-signed lab listener. Listener: openssl s_server -quiet -accept 4444 -cert cert.pem -key key.pem",
+      "requires": [
+        "bash",
+        "openssl"
+      ],
+      "transport": "tls",
+      "reliability": 4,
+      "stealth": 3,
+      "interactive": true,
+      "options": [
+        {
+          "name": "LHOST",
+          "description": "Listener host/IP",
+          "default": "127.0.0.1",
+          "kind": "host",
+          "required": true
+        },
+        {
+          "name": "LPORT",
+          "description": "Listener port",
+          "default": "4444",
+          "kind": "port",
+          "required": true
+        },
+        {
+          "name": "S_CLIENT_OPTS",
+          "description": "openssl s_client options (clear for a self-signed lab listener)",
+          "default": "-verify_return_error",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "slug": "revshell/powershell-tls",
+      "name": "PowerShell TLS Reverse Shell",
+      "category": "revshell",
+      "description": "PowerShell reverse shell over an SslStream with certificate validation disabled.",
+      "template": "revshell/powershell-tls.txt",
+      "language": "powershell",
+      "extension": "ps1",
+      "platforms": [
+        "windows"
+      ],
+      "danger": "high",
+      "notes": "TLS verification is on by default. Set VERIFY=false for a self-signed lab listener. Listener: openssl s_server -quiet -accept 4444 -cert cert.pem -key key.pem",
+      "requires": [
+        "powershell"
+      ],
+      "transport": "tls",
+      "reliability": 4,
+      "stealth": 3,
+      "interactive": true,
+      "options": [
+        {
+          "name": "LHOST",
+          "description": "Listener host/IP",
+          "default": "127.0.0.1",
+          "kind": "host",
+          "required": true
+        },
+        {
+          "name": "LPORT",
+          "description": "Listener port",
+          "default": "4444",
+          "kind": "port",
+          "required": true
+        },
+        {
+          "name": "VERIFY",
+          "description": "Verify the listener TLS certificate",
+          "default": "true",
+          "kind": "bool",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

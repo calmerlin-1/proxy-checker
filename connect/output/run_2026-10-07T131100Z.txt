@@ -1,0 +1,22 @@
+scan start: 2026-10-07T13:11:00Z
+targets: 1
+
+[1.1.1.1:443]
+  IPv4 1.1.1.1
+  resolve time 1.631 ms
+  local 10.29.254.44:52302
+  remote 1.1.1.1:443
+  connect time 713.319 ms
+  MSS 1388
+  SO_RCVBUF 4194304
+  SO_SNDBUF 524288
+  TCP_NODELAY 0
+  TCP_KEEPIDLE 7200
+  family 2
+  type 1
+  proto 6
+[1.1.1.1:443] unhandled type error: unsupported format string passed to NoneType.__format__
+
+Run summary
+targets 1
+run total 11156.994 ms

@@ -1,0 +1,42 @@
+[
+  {
+    "created": "20261129T093953Z",
+    "slug": "revshell/python",
+    "name": "Python Reverse Shell",
+    "file": "payloads/20261129T093953Z_revshell_python.py",
+    "size": 145,
+    "sha256": "1d219904d56ad1e785867369fb677b8d4e4be6b387425b114c3fb1a3ddfd44ca",
+    "encoding": "none",
+    "wrapper": "none",
+    "options": {
+      "LHOST": "10.1.2.3",
+      "LPORT": "5555"
+    }
+  },
+  {
+    "created": "20261129T095228Z",
+    "slug": "compose/python",
+    "name": "Composed python payload",
+    "file": "payloads/20261129T095228Z_compose_python.py",
+    "size": 1770,
+    "sha256": "3b5612dba451b2aefcf11207cb2ebe78cff8df37a7859b7730f2eebe4273e56c",
+    "encoding": "recipe",
+    "wrapper": "none",
+    "options": {
+      "recipe": "python: execution=subprocess  encryption=stream-hmac  transport=ssl-socket  packaging=zip"
+    }
+  },
+  {
+    "created": "20261129T174513Z",
+    "slug": "bindshell/php",
+    "name": "PHP Bind Shell",
+    "file": "payloads/20261129T174513Z_bindshell_php.php",
+    "size": 201,
+    "sha256": "35cbd5a826dbf73dc4cd579f757fccd2a76863a25cad2305c1c2be59a13c1dce",
+    "encoding": "none",
+    "wrapper": "b64-exec",
+    "options": {
+      "LPORT": "4444"
+    }
+  }
+]

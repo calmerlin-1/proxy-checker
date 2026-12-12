@@ -1,0 +1,1 @@
+wget -q {{WGET_OPTS}} "{{URL}}" -O "{{OUTFILE}}" && chmod +x "{{OUTFILE}}"

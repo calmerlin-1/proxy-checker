@@ -1,0 +1,11 @@
+scan start: 2026-10-07T13:06:29Z
+targets: 1
+
+[1.1.1.1:1]
+  IPv4 1.1.1.1
+  resolve time 0.334 ms
+  tcp connect failed operation timed out
+
+Run summary
+targets 1
+run total 10005.966 ms

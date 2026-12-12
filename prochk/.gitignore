@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+
+# Proxy / output data (don't push these)
+prochk/alive_proxies.txt
+prochk/sources.txt
+*.log
+
+# Secrets / config with keys
+*.env
+.env
+prochk/config.py

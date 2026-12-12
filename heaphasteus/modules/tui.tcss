@@ -1,0 +1,203 @@
+Screen {
+    background: #0d1117;
+    color: #c9d1d9;
+}
+
+Header {
+    background: #161b22;
+    color: #7ee787;
+}
+
+Footer {
+    background: #161b22;
+    color: #8b949e;
+}
+
+#body {
+    height: 1fr;
+}
+
+#sidebar {
+    width: 38%;
+    min-width: 26;
+    border-right: solid #30363d;
+    background: #0d1117;
+}
+
+#sidebar-title {
+    padding: 1 1 0 1;
+    color: #7ee787;
+    text-style: bold;
+}
+
+#search {
+    margin: 1;
+}
+
+#tree {
+    height: 1fr;
+    padding: 0 1;
+    background: #0d1117;
+}
+
+#main {
+    width: 1fr;
+}
+
+TabbedContent {
+    height: 1fr;
+}
+
+TabPane {
+    height: 1fr;
+    padding: 0 1;
+}
+
+#plan-form {
+    height: auto;
+    padding: 1;
+    margin-bottom: 1;
+    border: solid #30363d;
+}
+
+.section-title {
+    color: #7ee787;
+    text-style: bold;
+    padding-bottom: 1;
+}
+
+.plan-row {
+    height: auto;
+    margin-bottom: 1;
+}
+
+.plan-row Select, .plan-row Input {
+    width: 1fr;
+    margin-right: 1;
+}
+
+.plan-row Button {
+    margin-right: 1;
+}
+
+#plan-summary {
+    padding: 0 1;
+}
+
+#plan-table {
+    height: 1fr;
+}
+
+#payload-title {
+    padding: 1 1 0 1;
+    color: #7ee787;
+    text-style: bold;
+}
+
+#payload-meta {
+    padding: 0 1;
+    color: #8b949e;
+}
+
+#payload-desc {
+    padding: 1;
+    color: #c9d1d9;
+}
+
+#selectors {
+    height: auto;
+    padding: 0 1;
+}
+
+#selectors Select {
+    width: 1fr;
+    margin-right: 1;
+}
+
+#options-scroll {
+    height: 1fr;
+    padding: 0 1;
+}
+
+#options-box {
+    height: auto;
+}
+
+.opt-row {
+    height: auto;
+    margin-bottom: 1;
+}
+
+.opt-label {
+    color: #8b949e;
+}
+
+.opt-input, .opt-select {
+    width: 100%;
+}
+
+#actions {
+    height: auto;
+    padding: 1;
+}
+
+#actions Button {
+    margin-right: 1;
+}
+
+#compose-form {
+    height: auto;
+    padding: 1;
+    margin-bottom: 1;
+    border: solid #30363d;
+}
+
+.compose-row {
+    height: auto;
+    margin-bottom: 1;
+}
+
+.compose-row Select, .compose-row Input {
+    width: 1fr;
+    margin-right: 1;
+}
+
+.compose-row Button {
+    margin-right: 1;
+}
+
+#compose-summary {
+    width: 1fr;
+    padding: 1 1 0 1;
+}
+
+#compose-preview {
+    height: 1fr;
+}
+
+#preview {
+    height: 1fr;
+}
+
+#preview-actions {
+    height: auto;
+    padding: 1 0;
+}
+
+#console-log {
+    height: 1fr;
+    border: solid #30363d;
+    padding: 0 1;
+}
+
+#console-input {
+    margin-top: 1;
+}
+
+#history-table {
+    height: 1fr;
+}
+
+.muted {
+    color: #8b949e;
+}

